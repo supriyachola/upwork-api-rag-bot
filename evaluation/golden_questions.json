@@ -1,0 +1,12 @@
+[
+ {"question":"How long is an OAuth access token valid for?","expected_topic":"access token TTL","expected_page":2},
+ {"question":"What is the refresh token lifetime?","expected_topic":"refresh token TTL","expected_page":2},
+ {"question":"Which OAuth grant types are supported?","expected_topic":"supported grants","expected_page":2},
+ {"question":"Is Client Credentials Grant available to every account?","expected_topic":"enterprise accounts only","expected_page":5},
+ {"question":"What does X-Upwork-API-TenantId do?","expected_topic":"organization context header","expected_page":1},
+ {"question":"How do I exchange an authorization code for an access token?","expected_topic":"authorization code token endpoint","expected_page":4},
+ {"question":"How do I refresh an expired access token?","expected_topic":"refresh token grant","expected_page":7},
+ {"question":"Can service accounts perform write operations?","expected_topic":"service account read operations only","expected_page":7},
+ {"question":"What happens if the tenant header is missing?","expected_topic":"default organization","expected_page":1},
+ {"question":"Where do I obtain OAuth client credentials?","expected_topic":"API Center client credentials","expected_page":2}
+]

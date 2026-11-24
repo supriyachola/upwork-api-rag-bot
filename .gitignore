@@ -1,9 +1,8 @@
 .env
+.venv/
 __pycache__/
-*.pyc
-*.pyo
+.pytest_cache/
+*.py[cod]
 faiss_index.bin
 chunks_cache.pkl
-*.pkl
-*.bin
-.DS_Store
+chunk_metadata.json
