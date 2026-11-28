@@ -14,11 +14,11 @@ import os
 import pickle
 import time
 from pathlib import Path
-import streamlit as st
 
 import faiss
 import fitz  # PyMuPDF
 import numpy as np
+import streamlit as st
 from dotenv import load_dotenv
 from google import genai
 from google.genai import errors
@@ -29,19 +29,22 @@ from sentence_transformers import SentenceTransformer
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(dotenv_path=BASE_DIR / ".env", override=False)
 
-def get_gemini_api_key():
-    """Read Gemini API key from Streamlit Secrets or local .env."""
 
+def get_gemini_api_key() -> str | None:
+    """Read the Gemini API key from Streamlit Secrets or a local .env file."""
     try:
         api_key = st.secrets["GEMINI_API_KEY"]
         if api_key:
-            return api_key
+            return str(api_key).strip()
     except (KeyError, FileNotFoundError):
+        # Streamlit Cloud secrets may be missing locally, so try .env next.
         pass
 
-    return os.getenv("GEMINI_API_KEY")
-# Use the model ID recommended by the error returned by your Gemini API.
-# If Google reports that it is unavailable, choose a model listed in AI Studio.
+    api_key = os.getenv("GEMINI_API_KEY")
+    return api_key.strip() if api_key else None
+
+
+# Keep this model ID only if it is available to your Gemini API key.
 LLM_MODEL = "gemini-3.8-flash"
 
 # Retrieval settings
@@ -198,9 +201,12 @@ Rules:
 
 def call_llm(query: str, context_chunks: list[str]) -> tuple[str, float]:
     """Call Gemini with retrieved context and return the answer plus latency."""
-    if not GEMINI_API_KEY:
+    api_key = get_gemini_api_key()
+
+    if not api_key:
         raise ValueError(
-            "GEMINI_API_KEY not set. Add it to the .env file in AI_RAG_Bot."
+            "GEMINI_API_KEY missing. Configure it in Streamlit Cloud Secrets "
+            "or in the local .env file inside AI_RAG_Bot."
         )
 
     if not context_chunks:
@@ -218,7 +224,7 @@ QUESTION:
 
 Answer the question using only the context above."""
 
-    client = genai.Client(api_key=GEMINI_API_KEY)
+    client = genai.Client(api_key=api_key)
     start = time.time()
     response = None
 
