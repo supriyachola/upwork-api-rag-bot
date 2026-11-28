@@ -14,6 +14,7 @@ import os
 import pickle
 import time
 from pathlib import Path
+import streamlit as st
 
 import faiss
 import fitz  # PyMuPDF
@@ -28,7 +29,17 @@ from sentence_transformers import SentenceTransformer
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(dotenv_path=BASE_DIR / ".env", override=False)
 
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+def get_gemini_api_key():
+    """Read Gemini API key from Streamlit Secrets or local .env."""
+
+    try:
+        api_key = st.secrets["GEMINI_API_KEY"]
+        if api_key:
+            return api_key
+    except (KeyError, FileNotFoundError):
+        pass
+
+    return os.getenv("GEMINI_API_KEY")
 # Use the model ID recommended by the error returned by your Gemini API.
 # If Google reports that it is unavailable, choose a model listed in AI Studio.
 LLM_MODEL = "gemini-3.8-flash"
